@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Cadastro — Não Esquece!</title>
+        <link href="style.css?v=2" rel="stylesheet">
+        <script src="../requisicoes.js?v=2" defer></script>
+        <script src="script.js?v=2" defer></script>
+    </head>
+    <body>
+        <main class="acesso">
+            <p class="logo"><img src="../Imagens/logohori.png" alt="Não Esquece!" width="300" height="59"></p>
+            <div class="caixaLogin">
+                <div>
+                    <h1 id="enter">Cadastro</h1>
+                    <p id="frase">Crie sua conta para organizar suas tarefas.</p>
+                </div>
+                <p id="mensagem" class="mensagem" role="status"></p>
+                <form action="../Php/cadastrar.php" method="post">
+                    <input type="hidden" name="token" value="">
+                    <div class="campos">
+                        <div>
+                            <label for="boxuser">Nome de usuário <span>*</span></label>
+                            <input id="boxuser" name="usuario" type="text" placeholder="Digite o nome de usuário" maxlength="50" autocomplete="username" required>
+                        </div>
+                        <div>
+                            <label for="boxkey">Senha <span>*</span></label>
+                            <input id="boxkey" name="senha" type="password" placeholder="Mínimo de 6 caracteres" minlength="6" autocomplete="new-password" required>
+                        </div>
+                    </div>
+                    <button id="btnEntrar" type="submit" disabled>Registre-se</button>
+                    <a id="cadastrar" href="../Login/index.html">← Voltar para login</a>
+                </form>
+            </div>
+        </main>
+        <noscript>Ative o JavaScript para acessar sua conta.</noscript>
+    </body>
+</html>

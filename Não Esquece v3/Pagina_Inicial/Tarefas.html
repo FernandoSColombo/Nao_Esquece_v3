@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Tarefas futuras — Não Esquece!</title>
+        <link rel="stylesheet" href="Hoje.css?v=2">
+        <script src="../requisicoes.js?v=2" defer></script>
+        <script src="Hoje.js?v=2" defer></script>
+    </head>
+    <body data-visao="futuras">
+        <a href="#conteudo" class="pular">Ir para o conteúdo</a>
+        <header id="cabecalho">
+            <a href="Hoje.html" id="nao_esquece"><img src="../Imagens/logohori.png" alt="Não Esquece!" width="180" height="35"></a>
+            <nav id="botoes" aria-label="Navegação principal">
+                <a href="Hoje.html" class="botoes_cima">Hoje</a>
+                <a href="Calendario.html" class="botoes_cima">Calendário</a>
+                <a href="Tarefas.html" class="botoes_cima ativo" aria-current="page">Tarefas</a>
+            </nav>
+            <div id="add">
+                <button id="nova_tarefa" class="primario" type="button" disabled>+ Nova tarefa</button>
+                <button id="sair" class="sair" type="button" disabled>Sair</button>
+            </div>
+        </header>
+
+        <main id="conteudo">
+            <div id="texto1">
+                <h1>Tarefas futuras</h1>
+                <p id="resumo" class="secundario">Carregando tarefas...</p>
+            </div>
+            <p id="mensagem" class="mensagem" role="status" hidden></p>
+            <button id="tentar_novamente" class="botao" type="button" hidden>Tentar novamente</button>
+
+            <section id="campo_tarefas" class="painel" aria-label="Lista de tarefas" aria-busy="true">
+                <h2 class="somente_leitor">Lista de tarefas futuras</h2>
+                <div id="tarefas"></div>
+            </section>
+        </main>
+
+        <template id="modelo_tarefa">
+            <article class="add_tarefa">
+                <div class="conclusao">
+                    <input class="feito" type="checkbox">
+                </div>
+                <div class="titulo_descricao">
+                    <div class="titulo_prioridade">
+                        <h3 class="titulado"></h3>
+                        <span class="priorizado"></span>
+                    </div>
+                    <p class="descritivo secundario"></p>
+                    <p class="estado status"></p>
+                </div>
+                <div class="bts">
+                    <button class="editar_excluir editar_botao" type="button">
+                        <img src="../Imagens/editar.svg" alt="">Editar
+                    </button>
+                    <button class="editar_excluir excluir" type="button">
+                        <img src="../Imagens/excluir.svg" alt="">Excluir
+                    </button>
+                </div>
+            </article>
+        </template>
+
+        <dialog id="editar" class="modal" aria-labelledby="titulo_modal">
+            <form id="formulario_tarefa" action="../Php/salvar_tarefa.php" method="post" novalidate>
+                <input type="hidden" name="token">
+                <input type="hidden" name="acao" value="salvar">
+                <input type="hidden" name="id_tarefa" id="id_tarefa" value="0">
+                <div id="introducao">
+                    <h2 id="titulo_modal">Nova tarefa</h2>
+                    <button class="fechar" type="button" aria-label="Fechar formulário">×</button>
+                </div>
+                <p id="apoio_modal" class="secundario">Preencha os dados para adicionar a tarefa ao seu dia.</p>
+                <p id="erro_formulario" class="mensagem erro" role="alert" hidden></p>
+                <div class="campo">
+                    <label for="titulo">Título da tarefa *</label>
+                    <input id="titulo" name="titulo" type="text" placeholder="Ex.: Estudar para a prova" maxlength="150" aria-describedby="erro_titulo" required>
+                    <span class="erro_campo" id="erro_titulo" aria-live="polite"></span>
+                </div>
+                <div class="campo">
+                    <label for="descricao">Descrição (opcional)</label>
+                    <textarea id="descricao" name="descricao" placeholder="Adicione detalhes importantes" maxlength="2000"></textarea>
+                </div>
+                <div class="campo">
+                    <label for="data">Data *</label>
+                    <input id="data" name="data" type="date" min="1000-01-01" max="9999-12-31" aria-describedby="erro_data" required>
+                    <span class="erro_campo" id="erro_data" aria-live="polite"></span>
+                </div>
+                <div class="campo">
+                    <label for="prioridade">Prioridade</label>
+                    <select id="prioridade" name="prioridade">
+                        <option>Normal</option>
+                        <option>Baixa</option>
+                        <option>Média</option>
+                        <option>Alta</option>
+                    </select>
+                </div>
+                <div class="acoes_modal">
+                    <button class="cancelar botao" type="button">Cancelar</button>
+                    <button id="salvar" class="primario" type="submit">Salvar tarefa</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog id="confirmar_exclusao" class="modal" aria-labelledby="titulo_exclusao" aria-describedby="apoio_exclusao">
+            <form id="formulario_exclusao" action="../Php/salvar_tarefa.php" method="post">
+                <input type="hidden" name="token">
+                <input type="hidden" name="acao" value="excluir">
+                <input type="hidden" name="id_tarefa" id="id_excluir">
+                <div class="introducao_exclusao">
+                    <h2 id="titulo_exclusao">Excluir tarefa?</h2>
+                    <button class="fechar" type="button" aria-label="Fechar confirmação">×</button>
+                </div>
+                <p id="apoio_exclusao" class="secundario">Deseja excluir a tarefa selecionada? Esta ação não pode ser desfeita.</p>
+                <p id="nome_excluir"></p>
+                <div class="acoes_modal">
+                    <button class="cancelar botao" type="button" autofocus>Cancelar</button>
+                    <button class="botao perigo" type="submit">Excluir tarefa</button>
+                </div>
+            </form>
+        </dialog>
+        <noscript><p class="sem_js">Ative o JavaScript para carregar suas tarefas e usar os formulários.</p></noscript>
+    </body>
+</html>

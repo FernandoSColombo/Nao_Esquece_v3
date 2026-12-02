@@ -1,0 +1,193 @@
+@font-face {
+    font-family: Inter;
+    src: url("../Fontes/Inter-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    --textoPrincipal: #111827;
+    --textoSecundario: #4b5563;
+    --corbotao: #2563eb;
+    --fundo: #f8fafc;
+    --borda: #d1d5db;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, sans-serif;
+    color: var(--textoPrincipal);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--fundo);
+    padding: 24px 16px;
+}
+
+.acesso {
+    width: 440px;
+    max-width: 100%;
+}
+
+.logo {
+    margin: 0 0 24px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.logo img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: auto;
+}
+
+.caixaLogin {
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 32px;
+    background-color: white;
+}
+
+#enter {
+    font-size: 24px;
+    margin: 0 0 8px;
+}
+
+#frase {
+    font-size: 14px;
+    color: var(--textoSecundario);
+    margin: 0 0 32px;
+}
+
+.campos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+label span {
+    color: #dc2626;
+}
+
+input, button {
+    font: inherit;
+    font-size: 14px;
+}
+
+#boxuser, #boxkey {
+    width: 100%;
+    height: 48px;
+    border-radius: 8px;
+    border: 1px solid var(--textoSecundario);
+    padding: 10px 16px;
+    color: var(--textoPrincipal);
+}
+
+.lembrar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0 0;
+    font-weight: 400;
+    color: var(--textoSecundario);
+}
+
+.lembrar input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--corbotao);
+    margin: 0;
+}
+
+input::placeholder {
+    color: var(--textoSecundario);
+    opacity: 1;
+}
+
+#btnEntrar {
+    color: white;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--corbotao);
+    margin-top: 24px;
+    width: 100%;
+    height: 48px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+#btnEntrar:hover {
+    background-color: #1d4ed8;
+}
+
+#btnEntrar:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+#cadastrar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    min-height: 44px;
+    margin-top: 8px;
+    color: var(--corbotao);
+    font-size: 14px;
+}
+
+#cadastrar:hover {
+    text-decoration: underline;
+}
+
+.mensagem {
+    display: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 0 20px;
+}
+
+.mensagem.sucesso {
+    display: block;
+    background-color: #ecfdf5;
+    color: #065f46;
+}
+
+.mensagem.erro {
+    display: block;
+    background-color: #fef2f2;
+    color: #991b1b;
+}
+
+:focus-visible {
+    outline: 3px solid var(--corbotao);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: #dbeafe;
+    color: var(--textoPrincipal);
+}
+
+@media (max-width: 480px) {
+    .caixaLogin {
+        padding: 24px;
+    }
+}
